@@ -1,0 +1,14 @@
+# Python / 本地环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS / exFAT 伴生文件
+._*
+.DS_Store
+.~*
+
+# 编辑器
+.vscode/
+.idea/
