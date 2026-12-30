@@ -41,13 +41,13 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 | `路线B_防泄漏切分_三档对照与算法审计.xlsx` | 人读版审计表（切分/三档/审计/20 条错例/边界） |
 | `路线B_建模审计工作/` | `reproduce_check.py`、`model_pipeline.py`、`export_results.py`、切分与调参记录、测试锁、三档结果、分组审计、回执 |
 | `高潜力初筛分类器/` | `classifier.py` ＋ 两版 joblib ＋ 使用红线 |
-| `交互演示_高潜力初筛/` | 单文件 `index.html`（离线可用）＋ 说明；仓库根 `index.html` 为 Pages 首页 |
+| `交互演示_高潜力初筛/` | 单文件 `index.html`（离线可用）＋ 说明；Pages 发布目录 `docs/` 里是同一份 |
 | `人机盲测/` | 两轮原卷（01/02）、03 揭盲计分卡（含留证登记）、4 张桌面截图（`留证/`）、`09_盲测证据包.zip`、两轮小结、错例复核表 |
 | `采集证据_已脱敏/` | 脱敏原始记录（360＋52 行）、89 行批次 sha256 清单、复核记录、6 个采集脚本、请求日志与批次清单 |
 | `文件清单_最终包.csv` | 提交包 263 条逐文件字节数与 sha256 |
 | `CHANGELOG_答辩后修订.md` | 答辩后 9 项修订：改前 → 改后 → 影响文件 → 是否改结论 |
 | `自评互评与答辩抽问准备.md` | 评分点自查、互评说明、答辩抽问 10 题、名下提交速查 |
-| `index.html` | GitHub Pages 演示页（与 `交互演示_高潜力初筛/index.html` 同一份） |
+| `index.html`、`docs/index.html` | GitHub Pages 演示页（与 `交互演示_高潜力初筛/index.html` 同一份；Pages 源＝`main` 分支 `/docs`，已实测 HTTP 200、算分 0.300） |
 
 ## 小组分工与协作留痕（第 15 组，单人）
 
@@ -60,11 +60,11 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 | [#3](../../issues/3) 交付 | 两版分类器（train180 / all300）与一键复现 | `c9432c3` feat(classifier) |
 | [#4](../../issues/4) 盲测 | 20 条两轮盲测、计分卡、证据包、4 张桌面截图留证 | `a58390d` feat(blind-test) |
 | [#5](../../issues/5) 合规 | 官方模板卡、REFORMS 自查、脱敏与最终打包 | `c1ce032` docs(cards) |
-| [#6](../../issues/6) 加分项 | 静态交互演示页（加分项①）＋ GitHub Pages | `f8d8dec` feat(demo) |
+| [#6](../../issues/6) 加分项 | 静态交互演示页（加分项①）＋ GitHub Pages | `f8d8dec` feat(demo)；`c74277a` chore(pages) |
 | [#7](../../issues/7) 文档 | 仓库导航 README ＋ 答辩后修订记录 | `5fcc6df` docs: 仓库首页与答辩后修订 |
 | [#8](../../issues/8) 答辩 | 自评互评说明（单人组替代做法）＋ 抽问 10 题 ＋ 名下改动速查 | `docs: 自评互评与答辩抽问准备` |
 
-提交史：`ccc8d8e` 初始化（.gitignore）→ `fc1c90f` 说明与文件清单 → 上面 6 项 → `5fcc6df` 首页/CHANGELOG → 本提交。
+提交史：`ccc8d8e` 初始化（.gitignore）→ `fc1c90f` 说明与文件清单 → 上面 6 项 → `5fcc6df` 首页/CHANGELOG → `a452f20` 答辩自查 → `c74277a` Pages docs/ 目录 → 本次 README 校正。
 
 ## 边界与红线（先看这段再用）
 
