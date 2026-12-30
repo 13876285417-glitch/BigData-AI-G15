@@ -1,0 +1,13 @@
+{
+  "batch_id": "req_000880_000889",
+  "request_start": 880,
+  "request_end_inclusive": 889,
+  "rows": 3,
+  "candidate_file": "候选批次/req_000880_000889.jsonl",
+  "candidate_sha256": "a285e7a13c97583664f00a67aa50a0ecf40a4c46113d151a9b9bac4494559396",
+  "request_log_file": "请求日志批次/req_000880_000889.jsonl",
+  "request_log_sha256": "7468f9255f339e7ec73112050c2331e122f1e9801e3007753feadec7e82cd8ca",
+  "request_log_rows": 10,
+  "created_at": "2026-12-29T16:14:03.953584+08:00",
+  "origin": "公开同城feed分批采集"
+}

@@ -1,0 +1,13 @@
+{
+  "batch_id": "req_000780_000789",
+  "request_start": 780,
+  "request_end_inclusive": 789,
+  "rows": 0,
+  "candidate_file": null,
+  "candidate_sha256": null,
+  "request_log_file": "请求日志批次/req_000780_000789.jsonl",
+  "request_log_sha256": "66415c2bafd0b30893f5ccff690796b8091d15bcb9b53a23c0c3b365b9afe2a9",
+  "request_log_rows": 10,
+  "created_at": "2026-12-29T16:13:20.616395+08:00",
+  "origin": "公开同城feed分批采集"
+}

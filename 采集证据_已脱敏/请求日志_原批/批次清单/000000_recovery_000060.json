@@ -1,0 +1,13 @@
+{
+  "batch_id": "recovery_000060",
+  "request_start": null,
+  "request_end_inclusive": null,
+  "rows": 60,
+  "candidate_file": "候选批次/recovery_000060.jsonl",
+  "candidate_sha256": "b1913681e6dd6411aff4991887a1ead775fc343128247543c3de37a97eef198b",
+  "request_log_file": null,
+  "request_log_sha256": null,
+  "request_log_rows": 0,
+  "created_at": "2026-12-29T16:05:44+08:00",
+  "origin": "异常共享文件8MiB空字节区之后恢复出的完整JSON记录；丢失部分未重建"
+}

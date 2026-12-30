@@ -1,0 +1,9 @@
+{
+  "requests_done": 1140,
+  "seen_unique": 12258,
+  "recent_candidates": 482,
+  "target": 480,
+  "last_batch_new": 4,
+  "updated_at": "2026-12-29T16:15:46.603801+08:00",
+  "storage": "每批独立JSONL＋SHA-256清单"
+}
