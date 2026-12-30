@@ -117,10 +117,51 @@
 <td>写仓库首页 README 与 CHANGELOG（Closes #7）</td>
 </tr>
 <tr>
-<td>本文件提交</td>
-<td>自评/答辩抽问准备（Closes #8）</td>
+<td><code>a452f20</code></td>
+<td>放自评互评与答辩抽问准备（Closes #8）</td>
+</tr>
+<tr>
+<td><code>c74277a</code></td>
+<td>增设 <code>docs/</code> 目录供 GitHub Pages 发布</td>
+</tr>
+<tr>
+<td><code>7f2a8cc</code></td>
+<td>校正 README/CHANGELOG 里的 Pages 说明</td>
+</tr>
+<tr>
+<td><code>22914f2</code></td>
+<td>Pages 升级为作品集站点：导览页 + <code>demo.html</code> + 8 篇文档 HTML 镜像</td>
 </tr>
 </tbody>
 </table>
 <h2>五、答辩后修订是否已合并</h2>
-<p>是。<code>CHANGELOG_答辩后修订.md</code> 的 9 项修订全部在 <code>main</code> 分支上；Issue #1—#8 全部 closed，每个 Issue 的时间线里都有对应提交。</p></div></div></body></html>
+<p>是。<code>CHANGELOG_答辩后修订.md</code> 的 9 项修订全部在 <code>main</code> 分支上；Issue #1—#8 全部 closed，每个 Issue 的时间线里都有对应提交。</p>
+<h2>六、三个入口（被问「网址在哪」「我打不开」时用）</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>地址</th>
+<th>需要梯子？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub 仓库（主）</td>
+<td>https://github.com/13876285417-glitch/BigData-AI-G15</td>
+<td>需要（本机/校园网连 github.com 常超时）</td>
+</tr>
+<tr>
+<td>作品集导览页（Pages）</td>
+<td>https://13876285417-glitch.github.io/BigData-AI-G15/</td>
+<td><strong>不需要</strong>（github.io 可直连；含演示 <code>/demo.html</code> 与 8 篇文档镜像）</td>
+</tr>
+<tr>
+<td>整包 zip 直下（codeload）</td>
+<td>https://codeload.github.com/13876285417-glitch/BigData-AI-G15/zip/refs/heads/main</td>
+<td><strong>不需要</strong>（约 12 MB）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Q11「我打不开 github.com？」</strong> 仓库是公开的（匿名 API 200）。本机实测：<code>github.com</code> 直连超时，但 <code>api.github.com</code>、<code>codeload.github.com</code>、<code>*.github.io</code> 都通。所以要么开梯子（Safari 认系统代理；确认 <code>scutil --proxy</code> 非全 0，或切全局/TUN 模式），要么直接用上面第 2、3 个入口。</p>
+<p><strong>GitHub Pages 结构</strong>（源＝<code>main</code> 分支 <code>/docs</code>）：<code>index.html</code> 作品集导览、<code>demo.html</code> 交互演示（与 <code>交互演示_高潜力初筛/index.html</code> 同一份）、<code>doc_*.html</code> 8 篇 Markdown 镜像、<code>style.css</code>。</p></div></div></body></html>
