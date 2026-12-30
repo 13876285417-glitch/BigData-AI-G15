@@ -1,0 +1,126 @@
+{
+  "created_at": "2026-12-30T18:52:04.696537",
+  "seed": 20261230,
+  "test_lock_sha256": "bbcf596714dcff05550026ad9a57a89d54fcfebaaca70edbd143083cba9c4381",
+  "data_sha256": "90880e0d281ad6f909f96a4eadf02889cc7a3b498f3850f2cbe87a2e876494ff",
+  "positive_rule": "四项互动在训练集中的弱经验分布函数（<=x的比例）等权平均，S>=0.70",
+  "precision_floor": 0.6,
+  "thresholds": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "split": {
+    "train": {
+      "n": 180,
+      "start": "2026-12-15T00:19:38",
+      "end": "2026-12-19T21:40:40",
+      "authors": 180,
+      "positive": 67,
+      "negative": 113
+    },
+    "validation": {
+      "n": 60,
+      "start": "2026-12-19T21:58:20",
+      "end": "2026-12-21T14:47:21",
+      "authors": 59,
+      "positive": 26,
+      "negative": 34
+    },
+    "test_locked": {
+      "n": 60,
+      "start": "2026-12-21T14:52:14",
+      "end": "2026-12-23T22:52:59",
+      "authors": 60
+    }
+  },
+  "author_overlap": {
+    "train_validation": 1,
+    "development_test": 0
+  },
+  "selected": {
+    "最笨基线": {
+      "rule": "训练集多数类=0，所有样本固定预测该类",
+      "threshold": 0.5,
+      "validation": {
+        "threshold": 0.5,
+        "TP": 0,
+        "FP": 0,
+        "TN": 34,
+        "FN": 26,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_positive": 0.0,
+        "f1_negative": 0.723404255319149,
+        "macro_f1": 0.3617021276595745,
+        "precision_floor_met": false,
+        "pr_auc": 0.43333333333333335,
+        "roc_auc": 0.5,
+        "precision_at_10": 0.2,
+        "precision_at_20": 0.25
+      }
+    },
+    "仅上下文基线": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "threshold": 0.3,
+      "validation": {
+        "threshold": 0.3,
+        "TP": 26,
+        "FP": 34,
+        "TN": 0,
+        "FN": 0,
+        "precision": 0.43333333333333335,
+        "recall": 1.0,
+        "f1_positive": 0.6046511627906976,
+        "f1_negative": 0.0,
+        "macro_f1": 0.3023255813953488,
+        "precision_floor_met": false,
+        "pr_auc": 0.3992678545112123,
+        "roc_auc": 0.40271493212669685,
+        "precision_at_10": 0.5,
+        "precision_at_20": 0.35
+      },
+      "validation_candidates": 114
+    },
+    "上下文与文本结合": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "threshold": 0.65,
+      "validation": {
+        "threshold": 0.65,
+        "TP": 2,
+        "FP": 1,
+        "TN": 33,
+        "FN": 24,
+        "precision": 0.6666666666666666,
+        "recall": 0.07692307692307693,
+        "f1_positive": 0.13793103448275862,
+        "f1_negative": 0.7252747252747253,
+        "macro_f1": 0.4316028798787419,
+        "precision_floor_met": true,
+        "pr_auc": 0.4558087955564672,
+        "roc_auc": 0.495475113122172,
+        "precision_at_10": 0.4,
+        "precision_at_20": 0.4
+      },
+      "validation_candidates": 114
+    }
+  }
+}
