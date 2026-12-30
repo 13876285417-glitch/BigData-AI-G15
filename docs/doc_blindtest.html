@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盲测结果小结（两轮对比） · 第15组 路线B</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><div class="docnav"><a href="index.html">← 返回导览</a> · <a href="demo.html">交互演示</a> · <a href="https://github.com/13876285417-glitch/BigData-AI-G15">GitHub 仓库原文件</a> · 本文为 Markdown 镜像（盲测结果小结_两轮对比.md）</div>
+<div class="doc"><h1>盲测结果小结｜两轮对比（2026-12-30）</h1>
+<p>数据来源：<code>01_第1轮_纯人工_盲测卷.xlsx</code>（22:01 保存）、<code>02_第2轮_模型辅助_重判卷.xlsx</code>（22:17 保存）。<br />
+计分卡 <code>03_揭盲计分卡_含留证登记.xlsx</code> 的 F/G 两列已按这两份卷子抄好，公式用 LibreOffice 复算过（见下方数字）。</p>
+<h2>一、总结果</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>第1轮 纯人工</th>
+<th>第2轮 模型辅助</th>
+<th>模型单独</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判对</td>
+<td>6 / 20 = <strong>30%</strong></td>
+<td>6 / 20 = <strong>30%</strong></td>
+<td>17 / 20 = <strong>85%</strong></td>
+</tr>
+<tr>
+<td>判为高潜力条数</td>
+<td>15</td>
+<td>15</td>
+<td>2</td>
+</tr>
+<tr>
+<td>TP / FP / FN / TN</td>
+<td>3 / 12 / 2 / 3</td>
+<td>3 / 12 / 2 / 3</td>
+<td>2 / 0 / 3 / 15</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>0.20 (3/15)</td>
+<td>0.20 (3/15)</td>
+<td>1.00 (2/2)</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>0.60 (3/5)</td>
+<td>0.60 (3/5)</td>
+<td>0.40 (2/5)</td>
+</tr>
+<tr>
+<td>F1正</td>
+<td>0.300</td>
+<td>0.300</td>
+<td>0.571</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>改判 2 条</strong>：A11（0→1，逆模型，改错）、A20（1→0，顺从模型，改对）。</li>
+<li>盲信偏差 <strong>0</strong> 条；人工纠偏 <strong>0</strong> 条；顺从后改对 <strong>1</strong> 条（A20）；逆模型后改错 <strong>1</strong> 条（A11）。</li>
+<li>净效果：一改对一改错，准确率 30% → 30%，<strong>没有变化</strong>。</li>
+</ul>
+<h2>二、逐条（揭盲后）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>真值Y</th>
+<th>模型分</th>
+<th>模型建议</th>
+<th>第1轮</th>
+<th>第2轮</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>0</td>
+<td>0.322</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错（02 卷原标「改判=是」但值没变；23:26 已更正为「否」，见 §五）</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>0</td>
+<td>0.266</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>对→对</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>0</td>
+<td>0.389</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>0</td>
+<td>0.341</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>0</td>
+<td>0.534</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>对→对</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>0</td>
+<td>0.544</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>0</td>
+<td>0.447</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>1</td>
+<td>0.718</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>对→对</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>1</td>
+<td>0.360</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>错→错（漏报）</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>0</td>
+<td>0.554</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>0</td>
+<td>0.528</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>对→错（逆模型后改错）</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>1</td>
+<td>0.605</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>对→对</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>1</td>
+<td>0.335</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>错→错（漏报）</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>0</td>
+<td>0.302</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>0</td>
+<td>0.480</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A16</td>
+<td>0</td>
+<td>0.417</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A17</td>
+<td>0</td>
+<td>0.437</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A18</td>
+<td>0</td>
+<td>0.601</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>错→错</td>
+</tr>
+<tr>
+<td>A19</td>
+<td>1</td>
+<td>0.726</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>对→对</td>
+</tr>
+<tr>
+<td>A20</td>
+<td>0</td>
+<td>0.518</td>
+<td>0</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>错→对（顺从后改对）</td>
+</tr>
+</tbody>
+</table>
+<h2>三、报告里可以直接用的三句（按 00 说明的模板填好）</h2>
+<ol>
+<li>同一批 20 条（匿名 A01—A20）上：纯人工第 1 轮准确率 <strong>30%</strong>、用时约 <strong>10</strong> 分钟（每条 30 秒）；看模型分数后第 2 轮准确率 <strong>30%</strong>、用时约 <strong>8.5</strong> 分钟（每条 25.5 秒）；模型单独准确率 <strong>85%</strong>。两轮耗时差约 <strong>−90 秒（−15%）</strong>，准确率没变（耗时为事后凭记忆补记，非秒表读数，见 03 计分卡 A52）。</li>
+<li>改判 <strong>2</strong> 条，其中盲信偏差 <strong>0</strong> 条、人工纠偏 <strong>0</strong> 条、顺从后改对 <strong>1</strong> 条（A20：第 1 轮判 1，模型给 0.518 建议 0，改判 0，对了）、逆模型后改错 <strong>1</strong> 条（A11：模型给 0.528 建议 0，我反而从 0 改成 1，错了）。<strong>没有出现盲信偏差</strong>——两轮改判里没有一次是"本来对、照着模型改成错"。</li>
+<li>边界：20 条、一场、一个人；这一轮只是观察人有没被模型带偏，不能当作人或模型的总体准确率估计。</li>
+</ol>
+<h2>四、为什么纯人工只有 30%（写"反思"时用得上）</h2>
+<ul>
+<li>20 条里真高潜力只有 5 条（基率 25%），<strong>我第 1 轮判了 15 条为 1</strong>——把大部分"看着有意思"的都判成了高潜力。模型最终判 2 条为 1。</li>
+<li>我写下的理由几乎都是<strong>内容层面</strong>的：「文案比较有吸引力」「涉及家国情怀」「歌唱得好听」「健康科普用户会有兴趣」「破碎感文案会吸引 emo 用户」。而标签 Y 是<strong>同批样本里赞/评/转/藏的相对排名</strong>，不是"内容好不好"。两者经常不重合：A13（「二婚男人不给钱我图啥？」）我判 0，它其实是高潜力；A09（兄弟情）我判 0，也是高潜力；反过来 A12（心理学+海绵宝宝话题）我判 1 且判对了，但模型只给 0.605 判了 0。</li>
+<li>模型 85% 高，主要是<strong>它几乎全判 0</strong>（18/20 判 0；全判 0 本身就有 75%）。它判 1 的 2 条（A08、A19）都判对了。<strong>准确率不能单独看</strong>：模型 Recall 只有 0.40，人工 Recall 0.60 但 Precision 只有 0.20。</li>
+<li>所以结论是：<strong>人比模型敢判，但更不懂基率；模型比人保守，靠"多数判负"拿到高分。两者互补，不能互相替代。</strong></li>
+</ul>
+<h2>五、留证与更正记录（12-30 23:28 更新）</h2>
+<ol>
+<li><strong>计时已补</strong>（事后凭记忆）：03 计分卡 B38＝10、B39＝8.5（分钟）→ 平均每条 30 → 25.5 秒，耗时变化 <strong>−15%（−90 秒）</strong>；准确率 30% → 30% 没变。两卷 C6/C7 的起止时刻当时没记，保持空白；计分卡 A52 已注明「事后凭记忆补记，非秒表读数」。</li>
+<li><strong>02 卷两处「是否改判」标记已更正</strong>（12-30 23:26）：<br />
+   - <strong>A01</strong> 原标 <code>是</code>，但重判值与第 1 轮同为 1（1→1）→ 改为 <code>否</code>（J10 原写的「我觉得内容文案很趣」加注为第 1 轮理由）。<br />
+   - <strong>A11</strong> 原标 <code>否</code>，但值由 0 改成 1 → 改为 <code>是</code>（J20 补注：模型 0.528 建议 0，从第 1 轮 0 改成 1）。<br />
+   - 只改标记、<strong>未改任何 0/1 判断值</strong>；02 卷保存时刻由 22:17:34 变为 23:26，改前文件另存 <code>路线B｜人机盲测20条/02_第2轮_模型辅助_重判卷_改标记前备份_2326.xlsx</code>。计分卡按 F/G 取值算，结论不变；<code>留证/</code> 的 03、04 截图（22:13、22:17）是改前画面。</li>
+<li><strong>留证 12 步</strong>（<code>03</code> 的「留证登记」页）：按本人电脑桌面上的 4 张全屏截图补登。<strong>已做 5 项</strong>：第 1 步（桌面截屏代手机拍开工照，21:50）、第 3 步（01 卷保存 22:01:59）、第 4 步（22:01 全屏截图）、第 8 步（22:17 全屏截图）、第 12 步（证据包）。<strong>未做 5 项</strong>：第 5、9 步微信「文件传输助手」发送，第 6、10 步手写签字，第 11 步计分卡单独截图——如实标「未做（不补造）」。</li>
+<li><strong>证据包</strong>：<code>09_盲测证据包.zip</code>（5.4 MB）＝ 01/02/03 三个 xlsx ＋ <code>留证/</code> 4 张 PNG ＋ <code>留证/桌面截图来源.csv</code>（原文件名、字节数、2940×1912 尺寸、sha256）＋ <code>README_证据包说明.md</code>。截图来源：<code>~/Desktop/截屏2026-12-30 21.50.18 / 22.01.52 / 22.13.22 / 22.17.28.png</code>。</li>
+<li><strong>文件位置</strong>：填好的 <code>01</code>、<code>02</code> 在 <code>实践作业/</code> 根目录（已随最终包收进 <code>人机盲测/</code>；<code>人机盲测/留证/</code> 与 <code>人机盲测/09_盲测证据包.zip</code> 同步收进），<code>路线B｜人机盲测20条/</code> 里那两份空白是空模板，别拿错。</li>
+</ol></div></div></body></html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自评互评与答辩抽问准备 · 第15组 路线B</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><div class="docnav"><a href="index.html">← 返回导览</a> · <a href="demo.html">交互演示</a> · <a href="https://github.com/13876285417-glitch/BigData-AI-G15">GitHub 仓库原文件</a> · 本文为 Markdown 镜像（自评互评与答辩抽问准备.md）</div>
+<div class="doc"><h1>自评互评与答辩抽问准备（第 15 组 · 单人）</h1>
+<blockquote>
+<p>对应评分点 4「GitHub 协作留痕与答辩后修订」：周四被抽到时，下面每题都能在仓库里指给老师看原文。</p>
+</blockquote>
+<h2>一、评分点自查（对应作业要求）</h2>
+<table>
+<thead>
+<tr>
+<th>评分点</th>
+<th>交付物 / 证据位置</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究包简表与一键复现</td>
+<td><code>README_路线B提交包.md</code> §1；<code>cd 路线B_建模审计工作 &amp;&amp; python3 reproduce_check.py</code> → PASS</td>
+<td>齐</td>
+</tr>
+<tr>
+<td>防泄漏切分与三档阶梯对照</td>
+<td><code>MODEL_CARD.md</code> §2/§3；<code>路线B_防泄漏切分_三档对照与算法审计.xlsx</code>；<code>路线B_建模审计工作/开发阶段/最终测试集锁.json</code></td>
+<td>齐</td>
+</tr>
+<tr>
+<td>轻量算法审计、20 条盲测与边界反思</td>
+<td><code>MODEL_CARD.md</code> §4/§5/§6；<code>人机盲测/</code>（两卷＋计分卡＋4 图留证＋证据包）；<code>REFORMS</code> 第 8 条 ◐（盲信 0 例如实记）</td>
+<td>齐（缺口已写明）</td>
+</tr>
+<tr>
+<td>GitHub 协作留痕与答辩后修订</td>
+<td>Issue #1—#8 逐项关闭于真实提交；<code>CHANGELOG_答辩后修订.md</code>；仓库首页 Issue-提交对照表</td>
+<td>齐（单人组：无组内互评，见 §二）</td>
+</tr>
+<tr>
+<td>合规（注意事项二）</td>
+<td>无 API Key / Cookie / 账号密码 / 手机号 / 昵称 / uid；无 <code>node_modules</code> / <code>.venv</code> / 预训练权重；仓库约 14 MB，最大文件是盲测留证截图（1.4–1.6 MB ×4）与证据包（5.4 MB），均为盲测留证</td>
+<td>齐</td>
+</tr>
+</tbody>
+</table>
+<h2>二、互评说明（小组只有 1 人）</h2>
+<p>没有组内互评对象。替代做法：<br />
+1. <code>REFORMS精简自查清单.md</code> 10 条逐项自评（✅ / ◐ ＋ 证据位置）；<br />
+2. <code>人机盲测</code> 是「自己 vs 模型」的对照评审：纯人工 30% / 模型辅助 30% / 模型单独 85%（<code>盲测结果小结_两轮对比.md</code>）；<br />
+3. 老师/通知意见的闭环：通知「注意事项二」→ Issue #5 脱敏替换；「盲测留证」→ Issue #4 留证 12 步与证据包；「加分项①」→ Issue #6 演示页。</p>
+<h2>三、答辩抽问 10 题（答案都在仓库里）</h2>
+<ol>
+<li><strong>「你用了 300 条，为什么报告只报 180 条的分数？」</strong><br />
+   300 条里 60 条是锁死测试集，只评估一次；全量 300 版把测试集也训进去了，所以它不能再报任何测试分数。能报的成绩只来自 180 审计版。→ <code>README_路线B提交包.md</code> §7、<code>高潜力初筛分类器/README.md</code></li>
+<li><strong>「标签 y 怎么来的？」</strong><br />
+   四项互动（赞评转藏）在训练 180 条参照下的弱经验分布 F(x) 等权平均得 S，S≥0.70 为高潜力（正类 116/300 = 38.7%）。没用同账号历史中位数倍率：一账号一条、298 位作者算不出中位数，代价写在卡里。→ <code>DATA_CARD.md</code> §5/§6</li>
+<li><strong>「什么是测试锁？」</strong><br />
+<code>开发阶段/最终测试集锁.json</code> 存 60 条成员与发布时间的 sha256（<code>bbcf596714dc…</code>）；<code>model_pipeline.py evaluate</code> 若已有评估回执就拒绝重跑；回执里 <code>test_used_for_model_or_threshold_selection: false</code>。→ <code>MODEL_CARD.md</code> §2</li>
+<li><strong>「三档对照怎么读？Macro-F1 0.450 算好吗？」</strong><br />
+   最笨基线 0.381；仅上下文 0.297（几乎全判正）；上下文＋文本 0.450，但 Recall 只有 0.087（23 个正类漏 21 个）。只是「比基线好一点」，不能直接上线。→ <code>MODEL_CARD.md</code> §3</li>
+<li><strong>「为什么用逻辑回归，不用 BERT？」</strong><br />
+   300 条小样本、要可解释、可复现、无 GPU；文本只有短标题（char 2–4gram）。这是「最小可用＋边界清楚」的交付。→ <code>MODEL_CARD.md</code> §1</li>
+<li><strong>「两轮盲测为什么都是 30%？耗时 −90 秒怎么算的？」</strong><br />
+   第 1 轮 6/20、第 2 轮 6/20，改判 2 条一正一负抵消。B38＝10 分钟、B39＝8.5 分钟（<strong>事后凭记忆补记，非秒表</strong>），每条 30 → 25.5 秒，−15%。→ <code>盲测结果小结_两轮对比.md</code>、<code>03</code> 计分卡 A52</li>
+<li><strong>「盲信偏差 0 例、人工纠偏 0 例，是没找到吗？」</strong><br />
+   是，本轮确实 0 例；只有「顺从后改对」A20 与「逆模型后改错」A11 各 1 例。没改记录凑数，<code>REFORMS</code> 第 8 条如实记 ◐。→ <code>盲测结果小结</code> §一</li>
+<li><strong>「02 卷两格改过？算不算改数据？」</strong><br />
+   只改「是否改判」标记：A01 是→否（值 1→1 没变）、A11 否→是（值 0→1 变了）；<strong>0/1 判断值一字未动</strong>，改前另存 <code>..._改标记前备份_2326.xlsx</code>，<code>03</code> A51 记了来龙去脉，留证截图 03/04 是改前画面。→ <code>CHANGELOG_答辩后修订.md</code> #6</li>
+<li><strong>「留证 12 步只做了 5 步？」</strong><br />
+   如实登记：开工照用桌面全屏截屏（21:50，非手机拍屏）、01 卷保存 22:01:59、22:01 与 22:17 两张填完截图、证据包；没有微信发送截图、没有手写签字、没有计分卡单独截图——未做的写「未做（不补造）」。→ <code>03</code> 留证登记页</li>
+<li><strong>「脱敏删了什么？公开仓库安全吗？」</strong><br />
+    原始记录整列删 <code>author_nickname</code> / <code>request_params</code> / <code>raw_item</code>（各留 20 个非个人字段）；主表只有 16 位哈希 <code>author_group</code>；手机号规则实跑 0 命中；原始批次只留 89 行 sha256 清单；无 API Key / Cookie / 账号密码 / <code>node_modules</code> / <code>.venv</code> / 预训练权重。→ <code>DATA_CARD.md</code> §3、<code>REFORMS</code> 第 10 条</li>
+</ol>
+<h2>四、本人名下改动速查（每个提交一句话）</h2>
+<table>
+<thead>
+<tr>
+<th>提交</th>
+<th>改了什么（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ccc8d8e</code></td>
+<td>建仓库，加 <code>.gitignore</code></td>
+</tr>
+<tr>
+<td><code>fc1c90f</code></td>
+<td>放提交说明、文件清单、提交包版 README</td>
+</tr>
+<tr>
+<td><code>7d22a5a</code></td>
+<td>放 300 条有效样本与脱敏采集证据（Closes #1）</td>
+</tr>
+<tr>
+<td><code>9bdb8f6</code></td>
+<td>放建模审计工作（切分/锁/三档/分组审计）与审计表（Closes #2）</td>
+</tr>
+<tr>
+<td><code>c9432c3</code></td>
+<td>放两版分类器与说明（Closes #3）</td>
+</tr>
+<tr>
+<td><code>a58390d</code></td>
+<td>放盲测两卷、计分卡、证据包、4 张桌面截图（Closes #4）</td>
+</tr>
+<tr>
+<td><code>c1ce032</code></td>
+<td>放三份官方模板（Closes #5）</td>
+</tr>
+<tr>
+<td><code>f8d8dec</code></td>
+<td>放交互演示页（含 Pages 首页 index.html）（Closes #6）</td>
+</tr>
+<tr>
+<td><code>5fcc6df</code></td>
+<td>写仓库首页 README 与 CHANGELOG（Closes #7）</td>
+</tr>
+<tr>
+<td>本文件提交</td>
+<td>自评/答辩抽问准备（Closes #8）</td>
+</tr>
+</tbody>
+</table>
+<h2>五、答辩后修订是否已合并</h2>
+<p>是。<code>CHANGELOG_答辩后修订.md</code> 的 9 项修订全部在 <code>main</code> 分支上；Issue #1—#8 全部 closed，每个 Issue 的时间线里都有对应提交。</p></div></div></body></html>

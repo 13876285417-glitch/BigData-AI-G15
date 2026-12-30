@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>答辩后修订记录（CHANGELOG） · 第15组 路线B</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><div class="docnav"><a href="index.html">← 返回导览</a> · <a href="demo.html">交互演示</a> · <a href="https://github.com/13876285417-glitch/BigData-AI-G15">GitHub 仓库原文件</a> · 本文为 Markdown 镜像（CHANGELOG_答辩后修订.md）</div>
+<div class="doc"><h1>答辩后修订记录（CHANGELOG）</h1>
+<blockquote>
+<p>2026-12-30 23:00—23:45 对已完成的路线B作业做的修订与仓库上线。<br />
+<strong>核心结论全部未变</strong>：三档测试指标、20 条盲测 30% → 30% / 模型 85%、改判 2 条、盲信偏差 0、人工纠偏 0。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>修订项</th>
+<th>改前</th>
+<th>改后</th>
+<th>影响文件</th>
+<th>改结论？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>23:0x</td>
+<td>隐私脱敏替换</td>
+<td><code>路线B｜可复现提交包.zip</code>（445 文件 / 80.7 MB）原始记录含 <code>author_nickname</code> / <code>raw_item</code></td>
+<td><code>路线B_最终提交包_已脱敏.zip</code>：原始记录整列删三列（留 20 个非个人字段）；候选批次、补采候选、画面/联系表不入包，改以 89 行 sha256 哈希清单留证</td>
+<td><code>采集证据_已脱敏/</code>、<code>DATA_CARD.md</code> §3</td>
+<td>否</td>
+</tr>
+<tr>
+<td>2</td>
+<td>23:0x</td>
+<td>口径更正</td>
+<td>作者 299 位；题材 10 类</td>
+<td>作者 <strong>298</strong> 位（2 位各 2 条）；题材 <strong>9</strong> 类</td>
+<td><code>README_路线B提交包.md</code>、<code>DATA_CARD.md</code> §4、<code>MODEL_CARD.md</code> §1、<code>高潜力初筛分类器/README.md</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23:12</td>
+<td>两轮耗时补记</td>
+<td>计分卡 B38 / B39 空</td>
+<td>第 1 轮约 <strong>10</strong> 分钟（30 秒/条）、第 2 轮约 <strong>8.5</strong> 分钟（25.5 秒/条），<strong>−90 秒（−15%）</strong>；<strong>事后凭记忆补记、非秒表读数</strong>（计分卡 A52）</td>
+<td><code>03_揭盲计分卡</code>、<code>MODEL_CARD.md</code> §5、<code>REFORMS</code> 第 8 条、<code>盲测结果小结</code>、<code>00_提交说明</code></td>
+<td>否（30% → 30%）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>23:17</td>
+<td>新增交互演示（加分项①）</td>
+<td>无</td>
+<td><code>交互演示_高潜力初筛/index.html</code> 单文件、离线可用；22 组分数与 Python <code>predict_frame</code> 最大差 <strong>1.11e-16</strong></td>
+<td><code>交互演示_高潜力初筛/</code>、README 目录</td>
+<td>否</td>
+</tr>
+<tr>
+<td>5</td>
+<td>23:21</td>
+<td>留证补登</td>
+<td>「留证登记」页空白</td>
+<td>4 张桌面全屏截图（21:50 开工前 / 22:01 第 1 轮填完 / 22:13 第 2 轮进行中 / 22:17 第 2 轮填完，2940×1912）＋来源 csv（原名、字节数、sha256）；12 步<strong>做了 5 步、未做 5 步</strong>，如实标「未做（不补造）」</td>
+<td><code>人机盲测/留证/</code>、<code>03</code> 留证登记页、<code>REFORMS</code> 第 8 条</td>
+<td>否</td>
+</tr>
+<tr>
+<td>6</td>
+<td>23:26</td>
+<td>02 卷两格改判标记更正（本人授权）</td>
+<td>第 10 行 A01 标「是」但值 1→1；第 20 行 A11 标「否」但值 0→1</td>
+<td>A01 →「否」（原写「我觉得内容文案很趣」注为第 1 轮理由）；A11 →「是」（补注：模型 0.528 建议 0，从 0 改成 1）。<strong>只改标记，未改任何 0/1 判断值</strong>；改前另存 <code>..._改标记前备份_2326.xlsx</code></td>
+<td><code>02_第2轮_模型辅助_重判卷.xlsx</code>、<code>03</code> A51、<code>盲测结果小结</code> §五</td>
+<td>否（计分卡按 F/G 取值算）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>23:26</td>
+<td>盲测证据包</td>
+<td>无</td>
+<td><code>09_盲测证据包.zip</code>（5.4 MB，9 条目）＝ 01/02/03 ＋ 4 张截图 ＋ 来源 csv ＋ <code>README_证据包说明.md</code></td>
+<td><code>人机盲测/09_盲测证据包.zip</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td>8</td>
+<td>23:27</td>
+<td>重打最终提交包</td>
+<td>258 文件 / 1,368,714 B / sha256 <code>689f49e3…12b4</code></td>
+<td><strong>264 文件 / 12,168,164 B / sha256 <code>3e69ce980c7f3023657450bf92468dd89f557e127c4fce8c4df872539e8d59c2</code></strong>；清单 263 行 sha256 全对</td>
+<td><code>路线B｜最终提交包_已脱敏.zip</code>、<code>文件清单_最终包.csv</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td>9</td>
+<td>23:40</td>
+<td>第 15 组 GitHub 仓库上线</td>
+<td>仅本地/压缩包</td>
+<td>公开仓库 <code>BigData-AI-G15</code>：8 个 Issue ＋ 10 个提交逐一关联；GitHub Pages（源 <code>main</code> 分支 <code>/docs</code>）发布演示页 https://13876285417-glitch.github.io/BigData-AI-G15/ ，实测 HTTP 200、默认 0.300、A19 0.645</td>
+<td>全仓库</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<h2>备注（据实）</h2>
+<ul>
+<li><code>留证/</code> 的 03、04 两张截图拍于 22:13、22:17，是 <strong>02 卷两格标记更正前</strong>的画面；更正原因与内容见 <code>03_揭盲计分卡_含留证登记.xlsx</code>「计分卡」A51 与「留证登记」F9。</li>
+<li>本轮<strong>盲信偏差 0 例、人工纠偏 0 例</strong>，未满足「至少 1 例」——未改记录凑数、未硬凑，<code>REFORMS</code> 第 8 条主标记如实为 ◐（只有「顺从后改对」A20 与「逆模型后改错」A11 各 1 例）。</li>
+<li>两轮耗时是<strong>事后凭记忆</strong>补记的约数，起止时刻事中未记（两卷 C6/C7 保持空白）。</li>
+<li>留证 12 步里「微信文件传输助手发送」与「手写签字」没有做；开工照用电脑全屏截屏代替手机拍屏——如实登记、不补造。</li>
+</ul></div></div></body></html>

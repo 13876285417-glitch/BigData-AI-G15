@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>00_提交说明与随包范围 · 第15组 路线B</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><div class="docnav"><a href="index.html">← 返回导览</a> · <a href="demo.html">交互演示</a> · <a href="https://github.com/13876285417-glitch/BigData-AI-G15">GitHub 仓库原文件</a> · 本文为 Markdown 镜像（00_提交说明与随包范围.md）</div>
+<div class="doc"><h1>00｜提交说明与随包范围（先看这份）</h1>
+<p>《大数据与人工智能》课程实践作业 · 路线B｜同城真实生活 UGC「高互动潜力」初筛 · 单人独立完成 · 2026-12-30 打包</p>
+<h2>先看这四份</h2>
+<ol>
+<li><code>README.md</code> —— 一条复现命令（<code>python3 reproduce_check.py</code>）、三档口径、关键数字、「有 300 条为何只训 180」的答复</li>
+<li><code>DATA_CARD.md</code> / <code>MODEL_CARD.md</code> —— 按课程官方模板逐项填实</li>
+<li><code>REFORMS精简自查清单.md</code> —— 10 条逐项自查；第 5、6、7 条主标记为 ✅ 但各写明一处 ◐ 缺口，第 8 条整项为 ◐（盲信偏差 0 例，如实记录、未硬凑）</li>
+<li><code>高潜力初筛分类器/README.md</code> —— 两版模型的引用红线（300 全量版只预测、不报任何测试分数）</li>
+</ol>
+<h2>包里有什么（共 264 个文件，解压后约 14.1 MB）</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>是什么</th>
+<th>对应要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>复现命令、三档指标、逐条对应表</td>
+<td>研究包简表与一键复现</td>
+</tr>
+<tr>
+<td><code>DATA_CARD.md</code>、<code>MODEL_CARD.md</code></td>
+<td>官方模板填实的数据卡 / 模型卡</td>
+<td>研究包简表</td>
+</tr>
+<tr>
+<td><code>REFORMS精简自查清单.md</code></td>
+<td>10 条逐项自查（✅ / ◐＋证据位置）</td>
+<td>轻量审计与边界反思</td>
+</tr>
+<tr>
+<td><code>路线B_同城真实生活UGC_补样后300条有效版.xlsx</code></td>
+<td>300 条有效样本（唯一正式数据，脚本按相对路径读它）</td>
+<td>≥300 条有效样本</td>
+</tr>
+<tr>
+<td><code>路线B_防泄漏切分_三档对照与算法审计.xlsx</code></td>
+<td>人读版：时间切分 / 三档对照 / 分组审计 / 20 条错例 / 边界</td>
+<td>防泄漏切分与三档阶梯对照</td>
+</tr>
+<tr>
+<td><code>路线B_建模审计工作/</code></td>
+<td><code>reproduce_check.py</code>、<code>model_pipeline.py</code>、<code>export_results.py</code>、开发阶段（时间切分、测试锁、调参记录）、锁死测试结果（三档指标、逐条预测、分组审计、回执）</td>
+<td>一键复现 · 锁死测试</td>
+</tr>
+<tr>
+<td><code>高潜力初筛分类器/</code></td>
+<td><code>classifier.py</code> ＋ 审计版（180 条）与全量版（300 条）模型</td>
+<td>交付分类器</td>
+</tr>
+<tr>
+<td><code>交互演示_高潜力初筛/</code></td>
+<td><code>index.html</code>：浏览器里粘贴文案算分（两版可切换、不联网）＋ 校验说明；与 Python 最大分差 1.1e-16</td>
+<td>进阶加分项① 可交互演示</td>
+</tr>
+<tr>
+<td><code>人机盲测/</code></td>
+<td>第 1 轮卷（22:01）、第 2 轮卷（22:17 保存；23:26 更正两格「是否改判」标记、未改判断值）、揭盲计分卡（含留证登记 12 步：做了 5 步、未做 5 步如实记）、两轮对比小结、20 条错例复核表、抽样设计；<code>留证/</code> 4 张桌面全屏截图＋<code>桌面截图来源.csv</code>；<code>09_盲测证据包.zip</code>（5.4 MB）</td>
+<td>20 条盲测与留证</td>
+</tr>
+<tr>
+<td><code>采集证据_已脱敏/</code></td>
+<td>脱敏原始记录（360＋52 行）、批次哈希清单、复核记录、6 个采集脚本、请求日志与批次清单</td>
+<td>数据来源可核</td>
+</tr>
+<tr>
+<td><code>文件清单_最终包.csv</code></td>
+<td>本包逐文件字节数与 sha256</td>
+<td>合规核对</td>
+</tr>
+</tbody>
+</table>
+<h2>包里没有什么（按「注意事项·二」已剔除）</h2>
+<ul>
+<li><strong>候选批次 jsonl</strong>（89 个文件、约 33 MB）、<strong>补采候选 183 条 json</strong>、<strong>第二轮来源与画面 60 条 json</strong>、<strong>画面截图 120 张</strong>、<strong>联系表 10 张</strong>、<strong>含昵称的原始正式记录 jsonl</strong>：含公开昵称（<code>author_nickname</code>）与接口原文（<code>raw_item</code>，内含 uid 等），只离线留档，不入包。</li>
+<li>原始批件的存证改由 <code>采集证据_已脱敏/采集批次哈希清单_原始批次不随包提交.csv</code> 承担（89 个候选批次文件、逐文件 sha256 / 行数 / 字节数）。</li>
+<li>不含 API Key / Cookie / 账号密码 / 手机号 / 联系方式；不含 <code>node_modules</code> / <code>.venv</code> / 预训练模型权重（两份 joblib 为 61 KB＋116 KB 的自训逻辑回归，是交付物本身）。</li>
+<li>旧包 <code>路线B｜可复现提交包.zip</code> 仍含原始昵称，<strong>请勿上传</strong>；本包是它的脱敏替代。</li>
+</ul>
+<h2>30 秒核对</h2>
+<ol>
+<li>解压后在 <code>路线B_建模审计工作/</code> 下执行 <code>python3 reproduce_check.py</code> → 末尾应为 <code>结论：复算通过（PASS）</code></li>
+<li><code>高潜力初筛分类器/</code> 下执行 <code>python3 classifier.py --verify</code> → 与归档测试预测逐条一致（最大差约 1e-16）</li>
+<li>打开 <code>人机盲测/03_揭盲计分卡_含留证登记.xlsx</code>：第 1 轮 30%、第 2 轮 30%、模型 85%、改判 2 条；耗时约 10 → 8.5 分钟（−90 秒 / −15%，事后凭记忆补记，见 A52）</li>
+<li><code>文件清单_最终包.csv</code> 逐行对应本包每个文件的字节数与 sha256</li>
+<li>留证：<code>人机盲测/留证/</code> 4 张桌面截屏（任务栏 21:50 / 22:01 / 22:13 / 22:17）＋ <code>桌面截图来源.csv</code>（原文件名、sha256）；<code>人机盲测/09_盲测证据包.zip</code> 可直接解开核对</li>
+</ol></div></div></body></html>

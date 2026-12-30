@@ -2,7 +2,7 @@
 
 **课程**：《大数据与人工智能》课程实践作业（核心实践环节，占总评 30%）　**小组**：第 15 组（单人独立完成）
 **对接岗位**：字节跳动校招「AI 内容运营经理 - 抖音 UGC」（岗位页 7711565625748343045）
-**交互演示（GitHub Pages）**：https://13876285417-glitch.github.io/BigData-AI-G15/
+**公开作品集（GitHub Pages）**：https://13876285417-glitch.github.io/BigData-AI-G15/ （导览页 → 交互演示 `demo.html` ＋ 8 篇文档镜像；github.io 国内可直连）
 **与提交包的关系**：本仓库 = `路线B｜最终提交包_已脱敏.zip`（264 个文件，12,168,164 B，sha256 `3e69ce98…8d59c2`）解压后的**原样内容** ＋ 仓库首页（本文件）＋ `CHANGELOG_答辩后修订.md`。目录结构与 zip 内一致，脚本的相对路径不改也能跑。
 
 ## 30 秒看懂
@@ -47,7 +47,7 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 | `文件清单_最终包.csv` | 提交包 263 条逐文件字节数与 sha256 |
 | `CHANGELOG_答辩后修订.md` | 答辩后 9 项修订：改前 → 改后 → 影响文件 → 是否改结论 |
 | `自评互评与答辩抽问准备.md` | 评分点自查、互评说明、答辩抽问 10 题、名下提交速查 |
-| `index.html`、`docs/index.html` | GitHub Pages 演示页（与 `交互演示_高潜力初筛/index.html` 同一份；Pages 源＝`main` 分支 `/docs`，已实测 HTTP 200、算分 0.300） |
+| `docs/` | GitHub Pages 站点（源＝`main` 分支 `/docs`）：`index.html` 作品集导览、`demo.html` 交互演示（＝`交互演示_高潜力初筛/index.html`）、`doc_*.html` 8 篇 Markdown 镜像、`style.css` |
 
 ## 小组分工与协作留痕（第 15 组，单人）
 
@@ -60,11 +60,11 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 | [#3](../../issues/3) 交付 | 两版分类器（train180 / all300）与一键复现 | `c9432c3` feat(classifier) |
 | [#4](../../issues/4) 盲测 | 20 条两轮盲测、计分卡、证据包、4 张桌面截图留证 | `a58390d` feat(blind-test) |
 | [#5](../../issues/5) 合规 | 官方模板卡、REFORMS 自查、脱敏与最终打包 | `c1ce032` docs(cards) |
-| [#6](../../issues/6) 加分项 | 静态交互演示页（加分项①）＋ GitHub Pages | `f8d8dec` feat(demo)；`c74277a` chore(pages) |
+| [#6](../../issues/6) 加分项 | 静态交互演示页（加分项①）＋ GitHub Pages 作品集站点 | `f8d8dec` feat(demo)；`c74277a` chore(pages)；`docs: Pages 站点（导览＋镜像）` |
 | [#7](../../issues/7) 文档 | 仓库导航 README ＋ 答辩后修订记录 | `5fcc6df` docs: 仓库首页与答辩后修订 |
 | [#8](../../issues/8) 答辩 | 自评互评说明（单人组替代做法）＋ 抽问 10 题 ＋ 名下改动速查 | `docs: 自评互评与答辩抽问准备` |
 
-提交史：`ccc8d8e` 初始化（.gitignore）→ `fc1c90f` 说明与文件清单 → 上面 6 项 → `5fcc6df` 首页/CHANGELOG → `a452f20` 答辩自查 → `c74277a` Pages docs/ 目录 → 本次 README 校正。
+提交史：`ccc8d8e` 初始化（.gitignore）→ `fc1c90f` 说明与文件清单 → 上面 6 项 → `5fcc6df` 首页/CHANGELOG → `a452f20` 答辩自查 → `c74277a` Pages docs/ 目录 → `7f2a8cc` 首页校正 → `docs: Pages 站点（导览＋镜像）`。
 
 ## 边界与红线（先看这段再用）
 
@@ -77,3 +77,9 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 
 - 凭据与隐私：无 API Key / Cookie / 账号密码 / 手机号 / 昵称 / uid / 主页；原始记录已脱敏（整列删 3 列）；`ghp_`、`sk-`、`AKIA`、`password`、`api_key`、`secret`、`token` 全仓扫描 0 命中；11 位手机号正则 5 处命中全部落在 sha256 哈希串里（误报，已逐处核对）。
 - 体积：仓库约 14 MB（解压后），最大文件为盲测留证：`人机盲测/09_盲测证据包.zip` 5.4 MB、4 张桌面截图 1.4–1.6 MB —— 属盲测留证，非无关大文件；无 `node_modules` / `.venv` / 预训练权重（两份 joblib 为 61 KB＋116 KB 的自训逻辑回归，是交付物本身）。
+
+## 打不开 github.com 时的入口（本机/校园网常见）
+
+- **Pages 站点（github.io 可直连）**：https://13876285417-glitch.github.io/BigData-AI-G15/ —— 导览页、交互演示 `/demo.html`、8 篇文档 HTML 镜像。
+- **直下整包**：https://codeload.github.com/13876285417-glitch/BigData-AI-G15/zip/refs/heads/main （无需梯子）。
+- 仓库本身是公开的（匿名 API 200）；若 Safari 打不开 github.com，请确认梯子开了「系统代理 / 全局 / TUN」（`scutil --proxy` 应有非 0），或改用上面两个入口。

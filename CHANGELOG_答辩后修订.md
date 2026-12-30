@@ -14,6 +14,7 @@
 | 7 | 23:26 | 盲测证据包 | 无 | `09_盲测证据包.zip`（5.4 MB，9 条目）＝ 01/02/03 ＋ 4 张截图 ＋ 来源 csv ＋ `README_证据包说明.md` | `人机盲测/09_盲测证据包.zip` | 否 |
 | 8 | 23:27 | 重打最终提交包 | 258 文件 / 1,368,714 B / sha256 `689f49e3…12b4` | **264 文件 / 12,168,164 B / sha256 `3e69ce980c7f3023657450bf92468dd89f557e127c4fce8c4df872539e8d59c2`**；清单 263 行 sha256 全对 | `路线B｜最终提交包_已脱敏.zip`、`文件清单_最终包.csv` | 否 |
 | 9 | 23:40 | 第 15 组 GitHub 仓库上线 | 仅本地/压缩包 | 公开仓库 `BigData-AI-G15`：8 个 Issue ＋ 10 个提交逐一关联；GitHub Pages（源 `main` 分支 `/docs`）发布演示页 https://13876285417-glitch.github.io/BigData-AI-G15/ ，实测 HTTP 200、默认 0.300、A19 0.645 | 全仓库 | 否 |
+| 10 | 23:55 | Pages 升级为作品集站点 | `docs/index.html`＝演示页（github.com 在本机不通，老师若同样卡住则只能看演示） | `docs/index.html`＝作品集导览（指标卡＋两版模型红线＋复现命令＋文档导航）；演示移到 `docs/demo.html`；新增 8 篇 Markdown 的 HTML 镜像 `docs/doc_*.html` ＋ `style.css` | `docs/`、`README.md` | 否 |
 
 ## 备注（据实）
 
