@@ -2,7 +2,7 @@
 
 **课程**：《大数据与人工智能》课程实践作业（核心实践环节，占总评 30%）　**小组**：第 15 组（单人独立完成）
 **对接岗位**：字节跳动校招「AI 内容运营经理 - 抖音 UGC」（岗位页 7711565625748343045）
-**公开作品集（GitHub Pages）**：https://13876285417-glitch.github.io/BigData-AI-G15/ （导览页 → 交互演示 `demo.html` ＋ 8 篇文档镜像；github.io 国内可直连）
+**公开作品集（GitHub Pages）**：https://13876285417-glitch.github.io/BigData-AI-G15/ （导览页 → 高潜力实时检测器 `demo.html`（需本机 Python 后端）＋ 离线演示 `demo_offline.html`（在线即点即算）＋ 8 篇文档镜像；github.io 国内可直连）
 **与提交包的关系**：本仓库 = `路线B｜最终提交包_已脱敏.zip`（264 个文件，12,168,164 B，sha256 `3e69ce98…8d59c2`）解压后的**原样内容**（264 个文件在根目录平铺，目录结构与 zip 内一致，脚本的相对路径不改也能跑）＋ 仓库文档（本文件、`CHANGELOG_答辩后修订.md`、`自评互评与答辩抽问准备.md`、根目录 `index.html`、`docs/` Pages 站点、`.gitignore`）。
 
 ## 30 秒看懂
@@ -29,6 +29,16 @@ cd 高潜力初筛分类器 && python3 classifier.py --verify   # 与归档预�
 python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --duration 56 --hour 19 --weekday 4 --topic 方言与地域文化
 ```
 
+## 高潜力实时检测器（Python 后端，2027-01-01 新增）
+
+网页 `实时高潜力检测器/index.html` 只是界面；每点一次「调用 Python 检测」，浏览器就 `POST /api/predict` 到本机 `app.py`：① 实时拉抖音同城公开 feed（只作当下同城参照，不进模型、不重训）→ ② 文本 TF-IDF ＋ 上下文 → ③ `classifier.py` 同一套 joblib 模型打分 → ④ 归因拆解。每步耗时如实返回，无假延时。
+
+```bash
+cd 实时高潜力检测器 && python3 app.py     # 自动打开 http://127.0.0.1:8765/
+```
+
+> GitHub Pages 只能放静态文件、跑不了 Python：线上 `demo.html` 打开时顶部会提示「未连接后端」并把检测按钮置灰；在线要直接算分用 `demo_offline.html`（旧版，模型内嵌在 JS 里）。依赖：Python 3 + pandas / scikit-learn / joblib / openpyxl / requests。
+
 ## 目录导航
 
 | 路径 | 是什么 |
@@ -41,13 +51,14 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 | `路线B_防泄漏切分_三档对照与算法审计.xlsx` | 人读版审计表（切分/三档/审计/20 条错例/边界） |
 | `路线B_建模审计工作/` | `reproduce_check.py`、`model_pipeline.py`、`export_results.py`、切分与调参记录、测试锁、三档结果、分组审计、回执 |
 | `高潜力初筛分类器/` | `classifier.py` ＋ 两版 joblib ＋ 使用红线 |
-| `交互演示_高潜力初筛/` | 单文件 `index.html`（离线可用）＋ 说明；Pages 发布目录 `docs/` 里是同一份 |
+| `实时高潜力检测器/` | **新**：`index.html` ＋ Python 后端 `app.py`（真调 `classifier.py` 的 joblib 模型 ＋ 实时拉抖音同城公开 feed，只作参照不进模型）；`python3 app.py` → http://127.0.0.1:8765/ ；Pages 的 `demo.html` 是同一份页面 |
+| `交互演示_高潜力初筛/` | 旧版单文件 `index.html`（模型系数内嵌 JS，离线可用、无需后端）＋ 说明；Pages 站内保留为 `demo_offline.html` |
 | `人机盲测/` | 两轮原卷（01/02）、03 揭盲计分卡（含留证登记）、4 张桌面截图（`留证/`）、`09_盲测证据包.zip`、两轮小结、错例复核表 |
 | `采集证据_已脱敏/` | 脱敏原始记录（360＋52 行）、89 行批次 sha256 清单、复核记录、6 个采集脚本、请求日志与批次清单 |
 | `文件清单_最终包.csv` | 提交包 263 条逐文件字节数与 sha256 |
 | `CHANGELOG_答辩后修订.md` | 答辩后 11 项修订：改前 → 改后 → 影响文件 → 是否改结论 |
 | `自评互评与答辩抽问准备.md` | 评分点自查、互评说明、答辩抽问 11 题、名下提交速查 |
-| `docs/` | GitHub Pages 站点（源＝`main` 分支 `/docs`）：`index.html` 作品集导览、`demo.html` 交互演示（＝`交互演示_高潜力初筛/index.html`）、`doc_*.html` 8 篇 Markdown 镜像、`style.css` |
+| `docs/` | GitHub Pages 站点（源＝`main` 分支 `/docs`）：`index.html` 作品集导览、`demo.html` 高潜力实时检测器（＝`实时高潜力检测器/index.html`）、`demo_offline.html` 旧版离线演示（＝`交互演示_高潜力初筛/index.html`）、`doc_*.html` 8 篇 Markdown 镜像、`style.css` |
 
 ## 小组分工与协作留痕（第 15 组，单人）
 
@@ -80,6 +91,6 @@ python3 classifier.py --predict "冬至夜最长，唱戏暖心房 #冬至" --du
 
 ## 打不开 github.com 时的入口（本机/校园网常见）
 
-- **Pages 站点（github.io 可直连）**：https://13876285417-glitch.github.io/BigData-AI-G15/ —— 导览页、交互演示 `/demo.html`、8 篇文档 HTML 镜像。
+- **Pages 站点（github.io 可直连）**：https://13876285417-glitch.github.io/BigData-AI-G15/ —— 导览页、高潜力实时检测器 `/demo.html`（在线只是界面预览，算分需本机 `python3 app.py`）、离线演示 `/demo_offline.html`、8 篇文档 HTML 镜像。
 - **直下整包**：https://codeload.github.com/13876285417-glitch/BigData-AI-G15/zip/refs/heads/main （无需梯子）。
 - 仓库本身是公开的（匿名 API 200）；若 Safari 打不开 github.com，请确认梯子开了「系统代理 / 全局 / TUN」（`scutil --proxy` 应有非 0），或改用上面两个入口。

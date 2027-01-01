@@ -7,10 +7,13 @@
 <h1>同城真实生活 UGC「高互动潜力」初筛</h1>
 <p class="sub">对接字节跳动校招岗位「AI 内容运营经理 - 抖音 UGC」：用 300 条抖音同城公开视频做一套无泄漏、可复现、知道自身边界的分类器实验。</p>
 <div class="btns">
-  <a class="btn primary" href="demo.html">▶ 打开交互演示（算分）</a>
+  <a class="btn primary" href="demo.html">▶ 高潜力实时检测器（需本机 Python 后端）</a>
+  <a class="btn" href="demo_offline.html">离线演示版（在线即点即算）</a>
   <a class="btn green" href="https://github.com/13876285417-glitch/BigData-AI-G15">GitHub 仓库</a>
   <a class="btn" href="https://codeload.github.com/13876285417-glitch/BigData-AI-G15/zip/refs/heads/main">下载整包 zip</a>
 </div>
+<div class="note">演示页两份：<b>实时检测器</b>（demo.html）每次检测都调本机 Python（<code>实时高潜力检测器/app.py</code>）并实时拉抖音同城公开 feed——GitHub Pages 只能托管静态文件、跑不了 Python，线上打开时顶部会有提示条、检测按钮置灰，
+要在网页上直接算分请用 <b>离线演示版</b> <a href="demo_offline.html">demo_offline.html</a>（模型系数内嵌在 JS 里，在线即点即算）。</div>
 <div class="grid">
   <div class="stat"><div class="k">有效样本</div><div class="v">300 条</div><div class="n">298 位作者 · 题材 9 类 · 正类 116（38.7%）</div></div>
   <div class="stat"><div class="k">防泄漏切分</div><div class="v">180 / 60 / 60</div><div class="n">按发布时间升序；测试锁 bbcf5967…</div></div>
@@ -58,7 +61,8 @@ cd 高潜力初筛分类器 && python3 classifier.py --verify   # 与归档预�
 <tr><td><code>路线B_防泄漏切分_三档对照与算法审计.xlsx</code></td><td>人读版审计表</td></tr>
 <tr><td><code>路线B_建模审计工作/</code></td><td>复现脚本、切分/调参记录、测试锁、三档结果、分组审计、回执</td></tr>
 <tr><td><code>高潜力初筛分类器/</code></td><td>classifier.py ＋ 两份 joblib（61 KB / 116 KB 自训逻辑回归）＋ 红线说明</td></tr>
-<tr><td><code>交互演示_高潜力初筛/</code></td><td>本页 <a href="demo.html">demo.html</a> 的源文件（单文件、离线可用）</td></tr>
+<tr><td><code>实时高潜力检测器/</code></td><td>本页 <a href="demo.html">demo.html</a> 的源文件：<code>index.html</code> ＋ <code>app.py</code>（本机 Python 后端：真调 <code>classifier.py</code> 的模型＋实时拉抖音同城公开 feed；<code>python3 app.py</code> → http://127.0.0.1:8765/）</td></tr>
+<tr><td><code>交互演示_高潜力初筛/</code></td><td>旧版单文件离线演示（模型系数内嵌 JS，无需后端）；站内镜像 <a href="demo_offline.html">demo_offline.html</a></td></tr>
 <tr><td><code>人机盲测/</code></td><td>两轮原卷、03 计分卡（含留证登记）、4 张桌面截图（留证/）、09_盲测证据包.zip</td></tr>
 <tr><td><code>采集证据_已脱敏/</code></td><td>脱敏原始记录（360+52 行）、89 行批次哈希清单、6 个采集脚本、请求日志</td></tr>
 </table>
